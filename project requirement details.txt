@@ -1,0 +1,145 @@
+Description
+Business Overview:  
+Beacon Community Capital is a Treasury-certified Community Development Financial Institution (CDFI) based in Columbus, Ohio. It provides small personal and small-business loans to borrowers who may be underserved by traditional banks, including first-time borrowers, immigrants, and local business owners rebuilding after a financial setback. 
+
+Beacon operates under two competing priorities. It must manage credit risk and avoid excessive defaults to remain financially sustainable, while also serving borrowers who may not qualify under traditional lending criteria. Every lending decision therefore requires a balance between financial risk and Beacon's community mission.
+
+Current Challenge:
+Five loan officers currently review every loan application manually and make decisions based on their professional judgment. This process worked when Beacon received a few hundred applications each month. However, applications have increased from approximately 500 to 1,800 per month over the past two years as small-business demand surged, while the number of loan officers has remained unchanged.
+
+As a result, the average decision time has increased to three to four business days.
+
+The longer turnaround creates several challenges. Applicants may accept faster offers from competing lenders, resulting in lost interest revenue and missed opportunities to serve the community. An internal review of 200 historical applications found that approximately one in five decisions would have been different when independently reviewed by a second officer, highlighting inconsistency in the decision-making process.
+
+In addition, the reasoning behind many decisions is not formally documented. This makes it difficult to consistently review decisions, audit the decision-making process, or train new loan officers.
+
+Beacon previously attempted to simplify the process using a single FICO-score rule:
+
+Approve applications with a FICO score of 660 or above. 
+
+Reject applications with a FICO score below 660.
+
+Although this rule identified some straightforward cases, it also excluded applicants whose overall application may have appeared stronger despite a lower credit score, for example, applicants with stable income and meaningful savings. A single credit-score threshold therefore could not capture the broader information considered by Beacon's loan officers.
+
+Beacon's historical loan records also contain data-quality issues, including numeric values stored as text, missing credit scores, invalid values, and duplicate records. Before the historical data can be used for modelling, these issues must be identified and addressed.
+
+Objective:
+Build a machine learning model that acts as a first-pass loan application sorter for Beacon Community Capital. You will build it in VS Code using AI-assisted coding, with Codex.
+
+You will use Beacon's historical loan application records (provided in the shared dataset) to train a logistic regression classifier that learns the relationship between application characteristics and Beacon's historical approval decisions.
+
+The model should predict the historical approval decision made by Beacon's credit team, not whether the applicant will actually repay the loan. The model looks at a full application of the applicant (every row in the dataset is an application and contains data of the submitted application ) and predicts the call Beacon's credit team would have most likely made (if it were done by the officers) : approved or rejected.
+
+For each application, the model will produce a predicted approval probability between 0 and 1. This represents the model's estimated likelihood that the application belongs to the historically approved class based on the information available in the application.
+
+A higher probability indicates that the application resembles applications that Beacon's officers historically approved, while a lower probability indicates that it resembles applications that officers historically rejected.  
+
+For this project, the following business thresholds are defined:
+
+Predicted approval probability
+
+Action
+
+≥ 0.80
+
+Likely approval; eligible for an expedited approval workflow
+
+0.20 to < 0.80
+
+Borderline case; mandatory loan-officer review
+
+< 0.20
+
+Likely rejection; mandatory human officer review required
+
+These thresholds are business-defined rules for this exercise. They are not thresholds learned automatically by the model.
+
+The model must not be treated as a replacement for the credit team. In particular, a low predicted approval probability must not be interpreted as proof that an applicant is a poor credit risk or will default. Because those past decisions can carry human bias, the tool never rejects anyone on its own. It only clears the confident cases and flags the rest, and a loan officer signs off on every final call. This keeps a person accountable for each decision, as fair-lending law (the Equal Credit Opportunity Act) requires.
+
+Your project covers four stages:
+
+Load and clean the data
+
+Explore the historical approval decisions and application features 
+
+Train a logistic regression classification model 
+
+Evaluate and interpret the model's performance 
+
+Deploying the model into Beacon's live loan-application workflow is outside the scope of this project.
+
+The project must be completed in VS Code using AI-assisted coding with Codex. You are expected to review, test, and understand the code generated by Codex rather than accepting generated code without verification.
+
+Dataset Overview
+You are given one file, loan_applications.csv. 
+
+The dataset contains application information and the historical decision made by Beacon's credit team. Each row represents one historical loan application. The data dictionary is described in the table below.
+
+Column
+
+What it holds
+
+applicant_id
+
+A unique id for the application
+
+fico_score
+
+The applicant's credit score, higher is safer
+
+annual_income
+
+Yearly income in dollars
+
+loan_amount
+
+Amount requested in dollars
+
+loan_term_months
+
+Repayment length in months
+
+employment_status
+
+Employment type
+
+years_employed
+
+Years in current employment
+
+savings_balance
+
+Money in savings, in dollars
+
+approved
+
+The credit team's recorded decision
+
+Target Variable
+
+approved is the target variable for the classification task. The model should learn to predict:
+
+1 = approved 
+0 = rejected 
+The approved column must not be used as an input feature when training the model. The applicant_id column is an identifier and must also not be used as a model feature
+
+Expected Outcome
+By the end of the project, you should have:
+
+A cleaned and documented version of the loan application data.
+Exploratory analysis showing patterns in historical approval decisions.
+A logistic regression classification model.
+Test-set evaluation using appropriate classification metrics.
+Predicted approval probabilities for applications.
+A threshold-based classification of applications into expedited, borderline, and likely-rejection groups.
+A clear explanation of the model's strengths, limitations, and appropriate use.
+The final solution should demonstrate that AI-assisted coding can be used to build a reproducible machine learning workflow while still requiring the developer to inspect, validate, and understand the generated code and results.
+
+Submission Requirements
+For project submission, provide the completed project in HTML format.
+Refer to Guidelines: Converting IPYNB to HTML Files.pdf for instructions on converting the completed notebook to HTML.
+Ensure that the submitted HTML includes the code, outputs, visualisations, evaluation results, and explanations required by the project.
+In addition, you must submit: 
+A README file summarising the project, setup instructions, and key findings. 
+A Codex chat trail documenting your interactions with the AI assistant during development, including prompts used and key decisions made.
+Power Ahead!

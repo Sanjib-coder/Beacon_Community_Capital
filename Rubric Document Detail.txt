@@ -1,0 +1,29 @@
+Rubric
+Criteria
+Codex prompts: Export the chat trail containing all the prompts used for the project completion (copy as markdown, paste it in Word/Doc and submit as PDF or copy markdown, paste it into a txt file and convert txt to PDF) and submit the chat trail. It must include: a planning prompt providing Codex the full context, the business goal, the dataset columns overview, and the learner guide notebook; and execution prompts showing you directed Codex through every stage of the project: loading and data cleaning, exploring and performing EDA, model training, and evaluation of the output.
+Points
+11
+Criteria
+Explore &amp; Clean the Data: Load the file and inspect it by running and showing the shape, first rows, column types, nulls, and summary statistics (describe); draw a missing-values bar chart; write five observations on the raw data in your own words according to your observations from the graphs; and carry out all data cleaning correctly through Codex, including converting money columns from text to numbers, handling duplicate data rows, handling impossible-value rows, and handling blank FICO scores.
+Points
+9
+Criteria
+Business Insights and Findings: Show approved vs rejected counts with a bar chart; show a FICO distribution histogram; show approval rate by employment type with a bar chart; show a FICO-by-decision box plot; show a correlation heatmap of the six numeric columns and the approval outcome; and provide five EDA findings derived from the visual data, each read directly from your own charts.
+Points
+7
+Criteria
+Fairness Reasoning: Answer whether using income, savings, and employment could still be unfair to some group with a yes-or-no answer and a real one-sentence reason; answer why the borderline band should be sent to a human instead of being decided automatically by explaining why human feedback and review are needed; and explain the risk of learning from past officer decisions.
+Points
+4
+Criteria
+Model Training: Turn the column approved into a 0/1 column and build the inputs X and target y, correctly leaving out applicant_id, approved, and approved_flag; split into training and test sets using stratification and a fixed random seed; train the logistic regression model on the training set; and draw a feature-weight chart plus the fairly compared (scaled) importance chart.
+Points
+5
+Criteria
+Evaluation: Sort the test applications into auto-approve, send-to-human, and auto-reject confidence bands and show the counts; write a conclusion in your own words summarizing what the model's results actually showed and what you understand and interpret from them; and explain in writing why looking at several factors together (income, savings, employment, FICO, etc.) works better than deciding approval from one strict cutoff number such as a single credit-score threshold.
+Points
+3
+Criteria
+Readme File: Ask Codex to generate a README.md for the project summarizing what the notebook does, its four broad steps, and a summary of the project.
+Points
+1
