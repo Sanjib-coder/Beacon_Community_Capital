@@ -83,3 +83,28 @@ performance and fairness limitations must be explained.
 
 Use only the supplied or otherwise approved data. Never add real applicant information or
 credentials to this workspace.
+
+## Run the analysis
+
+The reproducible analysis is in `beacon_loan_sorter.ipynb`; its executed HTML export is
+`beacon_loan_sorter.html`. From this project directory, run `python _execute_beacon_notebook.py`.
+
+The notebook loads and cleans the CSV, explores historical decisions, trains a logistic
+regression model, and evaluates probabilities against the business bands. Numeric preprocessing
+and FICO imputation are fit within the training pipeline to avoid test-set leakage.
+
+## Verified first-pass findings
+
+- The raw file has 232 rows. Cleaning removed 12 exact duplicate rows and converted 2 invalid
+  FICO scores, 2 negative incomes, 2 invalid loan terms, and 2 impossible employment durations
+  to missing values. The final modeling frame has 220 rows.
+- The model uses a stratified 75/25 split with random seed 42, one-hot encodes employment status,
+  and excludes `applicant_id`, `approved`, and the derived target from its inputs.
+- On the 55-row test set, accuracy was 0.800, approved-class precision was 0.824, approved-class
+  recall was 0.848, and ROC-AUC was 0.912. These metrics describe resemblance to historical
+  approval decisions, not repayment or default risk.
+- The test-set bands contained 19 expedited-workflow candidates, 26 borderline cases, and 10
+  low-probability cases. Borderline and low-probability cases require human review; the model
+  never automatically rejects an applicant.
+- The small sample, historical labels, imputation, and possible historical bias limit the
+  conclusions. Fairness and human-officer review remain essential.

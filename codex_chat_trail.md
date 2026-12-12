@@ -87,49 +87,65 @@ changed, the checks run, and the verified outcome together.
 
 ### Stage 1 — load and clean data
 
-**Prompt:** _To be added when executed._
+**Prompt:** “Train a logistic regression classifier that learns the relationship between
+application characteristics and Beacon's historical approval decisions, using the loan
+application data file.”
 
 **Expected evidence:** shape, first rows, types, nulls, `describe()`, missing-value chart,
 duplicate handling, impossible-value handling, numeric conversion, blank-FICO treatment, and
 before/after row counts.
 
-**Result:** _Pending._
+**Result:** Inspected the raw CSV and recorded cleaning decisions in `project_notes.md`.
+The file has 232 rows; 12 exact duplicates were removed. Two FICO values, two incomes, two
+loan terms, and two employment durations were impossible and were converted to missing. Ten
+blank FICO values were retained for training-pipeline median imputation. No target labels were
+invalid or missing.
 
 ### Stage 2 — exploratory analysis
 
-**Prompt:** _To be added when executed._
+**Prompt:** The execution prompt directed the required EDA as part of the Beacon model workflow.
 
 **Expected evidence:** approved/rejected counts, FICO histogram, approval rate by employment,
 FICO-by-decision box plot, numeric correlation heatmap, and five chart-based observations.
 
-**Result:** _Pending._
+**Result:** Added the approved/rejected bar chart, FICO histogram, approval-rate-by-employment
+chart, FICO-by-decision box plot, correlation heatmap, and five evidence-based observations.
 
 ### Stage 3 — model training
 
-**Prompt:** _To be added when executed._
+**Prompt:** The execution prompt directed training of the logistic regression classifier on the
+cleaned loan application data.
 
 **Expected evidence:** binary target, correct feature exclusions, categorical encoding,
 stratified split, fixed seed, logistic regression, feature weights, and scaled importance.
 
-**Result:** _Pending._
+**Result:** Trained a logistic regression pipeline using a stratified 75/25 split and fixed seed
+42. Excluded `applicant_id`, `approved`, and the derived target; encoded employment status;
+imputed and scaled numeric features; and produced coefficient and scaled-importance charts.
 
 ### Stage 4 — evaluation and interpretation
 
-**Prompt:** _To be added when executed._
+**Prompt:** The execution prompt directed evaluation of approval probabilities and business
+confidence bands.
 
 **Expected evidence:** classification metrics, three probability-band counts, model conclusion,
 fairness reasoning, historical-bias limitations, and explanation of human review.
 
-**Result:** _Pending._
+**Result:** Test accuracy was 0.800, approved precision 0.824, approved recall 0.848, and
+ROC-AUC 0.912. The 55 test applications produced 19 expedited-workflow candidates, 26
+borderline human-review cases, and 10 low-probability human-review cases. No band is an
+automatic rejection.
 
 ### Stage 5 — packaging
 
-**Prompt:** _To be added when executed._
+**Prompt:** The execution prompt required a complete reproducible HTML notebook deliverable.
 
 **Expected evidence:** HTML notebook export, README setup and findings, complete chat trail, and
 confirmation that no secrets or real applicant data are included.
 
-**Result:** _Pending._
+**Result:** Executed `beacon_loan_sorter.ipynb` with zero error outputs and exported
+`beacon_loan_sorter.html`. Updated the README and test-results evidence; no credentials or real
+patient data were added.
 
 ## Verification rule
 

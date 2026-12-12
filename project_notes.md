@@ -77,6 +77,27 @@ implementation:
 - Missing target labels: do not train on rows without a usable `approved` value.
 - Unexpected categories: document whether they are normalized, encoded as a category, or removed.
 
+### Completed cleaning decisions (raw-data inspection)
+
+- The file contains 232 rows and 9 columns. All six numeric candidate features are stored as
+  parseable text; no numeric conversion failures were found.
+- Exact duplicate rows are the duplicate definition for this pass. Twelve duplicate rows were
+  identified (12 repeated application records) and the later copies will be removed, leaving
+  220 rows before invalid-value handling.
+- Values outside defensible application ranges will be treated as missing rather than silently
+  clipped: FICO must be 300-850 (two values of 900), annual income must be positive (two values
+  of -5000), loan term must be 12-60 months (two values of 999), and years employed must be
+  non-negative and no greater than 60 (two values of 150). Loan amount and savings balance had
+  no invalid negative values.
+- The ten blank FICO scores will be retained as applications and imputed with the training-set
+  median inside the modeling pipeline. This preserves the rows while preventing test-set
+  information from influencing preprocessing.
+- `approved` contains only `Approved` and `Rejected`; no target rows are missing or invalid.
+  It will be mapped to 1 and 0. `employment_status` contains only `Salaried` and
+  `Self-employed` and will be one-hot encoded.
+- After duplicate removal and invalid-value conversion, the expected modeling row count is 220.
+  The exact post-cleaning counts and model results must be verified by the notebook.
+
 Pending decisions must not be filled in by guesswork. Every cleaning choice needs a before/after
 row count or other checkable evidence.
 
