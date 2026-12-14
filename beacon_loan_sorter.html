@@ -8945,6 +8945,19 @@ Input features: ['fico_score', 'annual_income', 'loan_amount', 'loan_term_months
 <span class="n">band_counts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="n">confidence_band</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">test_probability</span><span class="p">])</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">band_labels</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># Count cases in each business band.</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Test-set business confidence bands:'</span><span class="p">)</span>  <span class="c1"># Label the band-count output.</span>
 <span class="n">display</span><span class="p">(</span><span class="n">band_counts</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s1">'count'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">())</span>  <span class="c1"># Display counts in the defined band order.</span>
+
+<span class="n">all_probability</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>  <span class="c1"># Score every cleaned application with the fitted pipeline.</span>
+<span class="n">application_scores</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s1">'applicant_id'</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>  <span class="c1"># Retain the identifier only for output traceability.</span>
+<span class="n">application_scores</span><span class="p">[</span><span class="s1">'predicted_approval_probability'</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_probability</span>  <span class="c1"># Store the historical-approval probability for every application.</span>
+<span class="n">application_scores</span><span class="p">[</span><span class="s1">'workflow_band'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">confidence_band</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">all_probability</span><span class="p">]</span>  <span class="c1"># Apply the predefined human-review bands.</span>
+<span class="n">all_band_counts</span> <span class="o">=</span> <span class="n">application_scores</span><span class="p">[</span><span class="s1">'workflow_band'</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">band_labels</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># Count all cleaned applications by band.</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'All-cleaned-application probability output (first 10 rows):'</span><span class="p">)</span>  <span class="c1"># Label the all-application output sample.</span>
+<span class="n">display</span><span class="p">(</span><span class="n">application_scores</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>  <span class="c1"># Show representative probability records without exposing model inputs as a decision.</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'All-cleaned-application business confidence bands:'</span><span class="p">)</span>  <span class="c1"># Label the all-application band counts.</span>
+<span class="n">display</span><span class="p">(</span><span class="n">all_band_counts</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s1">'count'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">())</span>  <span class="c1"># Display all-application counts in the defined band order.</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">application_scores</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>  <span class="c1"># Verify that every cleaned application received a probability.</span>
+<span class="k">assert</span> <span class="n">application_scores</span><span class="p">[</span><span class="s1">'predicted_approval_probability'</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>  <span class="c1"># Verify probability bounds.</span>
+<span class="k">assert</span> <span class="nb">int</span><span class="p">(</span><span class="n">all_band_counts</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>  <span class="c1"># Verify that every application belongs to exactly one band.</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Every band remains subject to human review; the low-probability band is not an automatic rejection.'</span><span class="p">)</span>  <span class="c1"># State the responsible-use rule.</span>
 </pre></div>
 </div>
@@ -9109,6 +9122,158 @@ Confusion matrix [rows=true, columns=predicted]:
 <tr>
 <th>Expedited-workflow candidate</th>
 <td>19</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>All-cleaned-application probability output (first 10 rows):
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>applicant_id</th>
+<th>predicted_approval_probability</th>
+<th>workflow_band</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>BCC-1219</td>
+<td>0.982972</td>
+<td>Expedited-workflow candidate</td>
+</tr>
+<tr>
+<th>1</th>
+<td>BCC-1066</td>
+<td>0.941072</td>
+<td>Expedited-workflow candidate</td>
+</tr>
+<tr>
+<th>2</th>
+<td>BCC-1009</td>
+<td>0.714716</td>
+<td>Borderline: human review</td>
+</tr>
+<tr>
+<th>3</th>
+<td>BCC-1170</td>
+<td>0.627363</td>
+<td>Borderline: human review</td>
+</tr>
+<tr>
+<th>4</th>
+<td>BCC-1015</td>
+<td>0.846000</td>
+<td>Expedited-workflow candidate</td>
+</tr>
+<tr>
+<th>5</th>
+<td>BCC-1201</td>
+<td>0.885496</td>
+<td>Expedited-workflow candidate</td>
+</tr>
+<tr>
+<th>6</th>
+<td>BCC-1025</td>
+<td>0.793338</td>
+<td>Borderline: human review</td>
+</tr>
+<tr>
+<th>7</th>
+<td>BCC-1197</td>
+<td>0.067968</td>
+<td>Likely rejection: human review</td>
+</tr>
+<tr>
+<th>8</th>
+<td>BCC-1154</td>
+<td>0.070159</td>
+<td>Likely rejection: human review</td>
+</tr>
+<tr>
+<th>9</th>
+<td>BCC-1126</td>
+<td>0.877705</td>
+<td>Expedited-workflow candidate</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>All-cleaned-application business confidence bands:
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>count</th>
+</tr>
+<tr>
+<th>workflow_band</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Likely rejection: human review</th>
+<td>40</td>
+</tr>
+<tr>
+<th>Borderline: human review</th>
+<td>99</td>
+</tr>
+<tr>
+<th>Expedited-workflow candidate</th>
+<td>81</td>
 </tr>
 </tbody>
 </table>

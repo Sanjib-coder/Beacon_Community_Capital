@@ -66,6 +66,9 @@ business probability thresholds to count:
 Explain that the last group is not automatically rejected. Conclude what the model actually
 demonstrated, including limitations and possible historical decision bias.
 
+Produce a probability and workflow-band table for every cleaned application. Keep this
+all-application scoring output separate from the held-out test-set metrics used for evaluation.
+
 ## Stage 6: Package the submission
 
 - Export the notebook to HTML.

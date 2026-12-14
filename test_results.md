@@ -37,11 +37,16 @@ expectation, observed result, and PASS/FAIL outcome.
 | 13 | Are logistic regression metrics and feature weights reported? | Metrics and both coefficient charts | Accuracy 0.800, approved precision 0.824, approved recall 0.848, ROC-AUC 0.912; weight and scaled-importance charts shown | PASS |
 | 14 | Are all three probability bands counted and interpreted? | Three counts and human-review rule | 19 expedited candidates, 26 borderline human-review, 10 low-probability human-review | PASS |
 | 15 | Are fairness, limitations, and human-review requirements explained? | Plain-language responsible-use discussion | Fairness, historical-bias, limitations, appeal, and human-review explanations included | PASS |
+| 16 | Does every cleaned application receive a bounded probability and exactly one workflow band? | 220 scored rows; all probabilities in `[0, 1]`; band counts sum to 220 | 220 scored rows; probability-bound and band-coverage assertions passed; 81 expedited, 99 borderline, and 40 low-probability human-review cases | PASS |
+| 17 | Does the chat trail preserve explicit prompts for each required execution stage? | Full prompts for cleaning, EDA, training, evaluation, and packaging | Explicit prompts and verified results are recorded for Stages 1–5 in `codex_chat_trail.md` | PASS |
+| 18 | Does the chat trail include the required Stage 0 planning context and learner guide? | Planning prompt includes the business goal, all dataset columns, learner-guide reference, four stages, guardrails, and deliverables | `Learner_Guide_Notebook.ipynb` is present in the project; the Stage 0 prompt and planning result are recorded in `codex_chat_trail.md`, including the `project_notes.md` source-of-truth rule | PASS |
+| 19 | Does the README satisfy the rubric and have an explicit generation prompt in the audit trail? | README explains the notebook, four stages, project summary, setup, findings, limitations, and responsible use; chat trail records the README-generation prompt | `README.md` contains the required sections and run command; the explicit README-generation prompt and result are recorded under Stage 5 in `codex_chat_trail.md` | PASS |
 
 ## Execution verification
 
 The executed notebook contains eight executed code cells and zero error outputs. The HTML export
-was generated after the final rerun. The model results above were read from the executed outputs;
+was generated after the final rerun, including the all-application probability output and
+coverage assertions. The model results above were read from the executed outputs;
 they should be rechecked if the data, cleaning rules, or random seed changes.
 
 Do not mark a result PASS merely because code runs. Compare it with an independently defined

@@ -9,6 +9,7 @@ predict repayment or default and does not replace a loan officer.
 - [`project_notes.md`](project_notes.md) — scope, decisions, thresholds, and evidence rules.
 - [`analysis_plan.md`](analysis_plan.md) — notebook stages and required analysis.
 - [`test_results.md`](test_results.md) — expected, actual, and PASS/FAIL tracking.
+- `Learner_Guide_Notebook.ipynb` — instructional guide and required AI-assisted workflow.
 - `loan_applications.csv` — the supplied dataset, when added to this project.
 
 ## Required workflow
@@ -106,5 +107,9 @@ and FICO imputation are fit within the training pipeline to avoid test-set leaka
 - The test-set bands contained 19 expedited-workflow candidates, 26 borderline cases, and 10
   low-probability cases. Borderline and low-probability cases require human review; the model
   never automatically rejects an applicant.
+- The executed notebook also scores all 220 cleaned applications and assigns each one exactly
+  one workflow band. The all-application counts are 81 expedited-workflow candidates, 99
+  borderline human-review cases, and 40 low-probability human-review cases. The displayed
+  probabilities are historical-approval resemblance estimates, not final lending decisions.
 - The small sample, historical labels, imputation, and possible historical bias limit the
   conclusions. Fairness and human-officer review remain essential.
